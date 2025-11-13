@@ -1,0 +1,286 @@
+{
+    "menus": [{
+        "icon": "menu_home.svg",
+        "href": "/admin/#/",
+        "name": "首页",
+        "root": "home"
+    }, {
+        "icon": "menu_data.svg",
+        "root": "data",
+        "name": "数据管理"
+    }, {
+        "icon": "menu_user.svg",
+        "root": "user",
+        "name": "用户管理",
+        "href": "/admin/#/user"
+    }, {
+        "icon": "menu_tool.svg",
+        "root": "tool",
+        "name": "工具箱",
+        "href": "/admin/#/tool"
+    }, {
+        "icon": "order.svg",
+        "root": "order",
+        "name": "订单管理",
+        "href": "/admin/#/order"
+    }, {
+      "icon": "menu_content.svg",
+      "name": "内容管理",
+      "root": "content",
+      "child": [
+          {
+            "entity": "Comment",
+            "icon": "data.svg",
+            "href": "/admin/#/table?name=Comment",
+            "name": "评论审核",
+            "root": null,
+            "child": null,
+            "type": "data"
+          },
+          {
+            "entity": "RichText",
+            "icon": "rich_text.svg",
+            "href": "/admin/#/table?name=RichText",
+            "name": "富文本",
+            "root": null,
+            "child": null,
+            "type": "data"
+          },
+          {
+            "entity": "Protocol",
+            "icon": "data.svg",
+            "href": "/admin/#/table?name=Protocol",
+            "name": "协议",
+            "root": null,
+            "child": null,
+            "type": "data"
+          },
+          {
+            "entity": "ForumTopic",
+            "icon": "data.svg",
+            "href": "/admin/#/table?name=ForumTopic",
+            "name": "帖子话题",
+            "root": null,
+            "child": null,
+            "type": "data"
+          },
+          {
+            "entity": "ForumRecord",
+            "icon": "data.svg",
+            "href": "/admin/#/table?name=ForumRecord",
+            "name": "帖子",
+            "root": null,
+            "child": null,
+            "type": "data"
+          }
+        ]
+    }, {
+      "icon": "menu_shop.svg",
+      "name": "商城管理",
+      "root": "shop",
+      "child": [
+        {
+          "entity": null,
+          "icon": "menu.svg",
+          "href": null,
+          "name": "商品管理",
+          "root": null,
+          "child": [
+            {
+              "entity": "Category",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=Category",
+              "name": "分类",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "Label",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=Label",
+              "name": "标签",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "Goods",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=Goods",
+              "name": "商品",
+              "root": null,
+              "child": null,
+              "type": "data"
+            }
+          ],
+          "type": null
+        },
+        {
+          "entity": null,
+          "icon": "menu.svg",
+          "href": null,
+          "name": "优惠",
+          "root": null,
+          "child": [
+            {
+              "entity": "Discounts",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=Discounts",
+              "name": "优惠方案",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "DiscountCoupon",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=DiscountCoupon",
+              "name": "优惠券",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "DiscountCouponTemplate",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=DiscountCouponTemplate",
+              "name": "优惠券模版",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "PromotionGoods",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=PromotionGoods",
+              "name": "优惠商品",
+              "root": null,
+              "child": null,
+              "type": "data"
+            }
+          ],
+          "type": null
+        },
+        {
+          "entity": null,
+          "icon": "menu.svg",
+          "href": null,
+          "name": "电商平台",
+          "root": null,
+          "child": [
+            {
+              "entity": "TripartiteConversion",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=TripartiteConversion",
+              "name": "电商平台积分转换",
+              "root": null,
+              "child": null,
+              "type": "data"
+            },
+            {
+              "entity": "TripartiteOrder",
+              "icon": "data.svg",
+              "href": "/admin/#/table?name=TripartiteOrder",
+              "name": "电商平台订单",
+              "root": null,
+              "child": null,
+              "type": "data"
+            }
+          ],
+          "type": null
+        }
+      ]
+    }],
+
+    "submenus": [{
+        "icon": "menu_message.svg",
+        "root": "message",
+        "name": "消息通知",
+        "href": "/admin/#/message"
+    }, {
+        "icon": "menu_setting.svg",
+        "root": "setting",
+        "name": "设置"
+    }],
+
+    "pages": [
+    {
+        "title": "管理员用户",
+        "name": "AdminAccount",
+        "createDataUrl": "/AdminAccount/GetCreateData",
+        "editDataUrl": "/AdminAccount/FindEntity",
+        "tableDataUrl": "/AdminAccount/GetTableData"
+    },
+    
+    {
+        "title": "系统日志",
+        "href": "/logs",
+        "component": "/admin/pages/logs"
+    },
+
+    {
+        "name": "BlockList",
+        "title": "限制名单",
+        "createDataUrl": "/Blocklist/GetCreateData",
+        "tableDataUrl": "/Blocklist/GetTableData"
+    },
+
+    {
+        "name": "Allowlist",
+        "title": "准许名单",
+        "createDataUrl": "/Allowlist/GetCreateData",
+        "tableDataUrl": "/Allowlist/GetTableData"
+    },
+
+    {
+        "name": "Exception",
+        "title": "程序异常",
+        "tableDataUrl": "/Exception/GetTableData"
+    },
+
+    {
+        "title": "访问日志",
+        "name": "Access",
+        "tableDataUrl": "/Access/GetTableData"
+    },
+
+    {
+        "title": "订单异常",
+        "name": "OrdersException",
+        "tableDataUrl": "/OrdersException/GetTableData"
+    },
+
+    {
+        "title": "语言标识符",
+        "name": "LanguageSign",
+        "createDataUrl": "/LanguageSign/GetCreateData",
+        "tableDataUrl": "/LanguageSign/GetTableData"
+    },
+
+    {
+        "title": "语言包",
+        "name": "Language",
+        "createDataUrl": "/Language/GetCreateData",
+        "tableDataUrl": "/Language/GetTableData"
+    },
+
+    {
+        "title": "系统设置",
+        "href": "/setting/config",
+        "component": "/admin/pages/setting/config"
+    },
+
+    {
+        "title": "数据收集",
+        "name": "Collect",
+        "tableDataUrl": "/Collect/GetTableData"
+    }],
+
+    "error": {
+        "404": {
+            "title": "404",
+            "component": "/error/404"
+        }
+    }
+}

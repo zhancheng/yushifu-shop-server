@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.jemmy.shop.category.CategoryMapper">
+    <resultMap id="categoryMap" type="com.jemmy.shop.category.Category">
+        <id property="uuid" column="category_uuid"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="title" column="category_title"/>
+        <result property="sort" column="category_sort"/>
+        <association property="icon" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+            <id property="uuid" column="icon_uuid" />
+            <result property="src" column="icon_src" />
+            <result property="oss" column="icon_oss" />
+        </association>
+        <collection property="children" ofType="com.jemmy.shop.category.Category">
+            <id property="uuid" column="children_uuid"/>
+            <result property="createdDate" column="children_created_date"/>
+            <result property="title" column="children_title"/>
+            <result property="sort" column="children_sort"/>
+            <association property="icon" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+                <id property="uuid" column="children_icon_uuid" />
+                <result property="src" column="children_icon_src" />
+                <result property="oss" column="children_icon_oss" />
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findAllDisplayHome" resultMap="categoryMap">
+        select
+        c.uuid as category_uuid, c.title as category_title, c.created_date as created_date, c.sort as category_sort,
+        ri.uuid as icon_uuid, ri.src as icon_src, ri.oss as icon_oss
+        from (
+            select * from category where display_home = true and uuid not in (
+                select category_uuid from category_parents
+            )
+        ) c
+        LEFT JOIN resource_image ri on c.icon_uuid = ri.uuid
+        order by c.sort
+    </select>
+
+    <select id="findAll" resultMap="categoryMap">
+        select
+        c.uuid as category_uuid, c.title as category_title, c.created_date as created_date, c.sort as category_sort,
+        ri.uuid as icon_uuid, ri.src as icon_src, ri.oss as icon_oss,
+        cc.uuid as children_uuid, cc.created_date as children_created_date, cc.title as children_title, cc.sort as children_sort,
+        cpi.uuid as children_icon_uuid, cpi.src as children_icon_src, cpi.oss as children_icon_oss
+        from (
+            select * from category where uuid not in (
+                select category_uuid from category_parents
+            )
+        ) c
+        LEFT JOIN resource_image ri on c.icon_uuid = ri.uuid
+        LEFT JOIN category_parents cp on c.uuid = cp.parents_uuid
+        LEFT JOIN category cc on cp.category_uuid = cc.uuid
+        LEFT JOIN resource_image cpi on cc.icon_uuid = cpi.uuid
+        order by c.sort
+    </select>
+
+    <select id="findAllByParentUuid" resultMap="categoryMap">
+        select
+        c.uuid as category_uuid, c.title as category_title, c.created_date as created_date, c.sort as category_sort,
+        ri.uuid as icon_uuid, ri.src as icon_src, ri.oss as icon_oss
+        from (
+            select * from category where uuid in (
+                select category_uuid from category_parents where parents_uuid = #{parentUuid}
+            )
+        ) c
+        LEFT JOIN resource_image ri on c.icon_uuid = ri.uuid
+        order by c.sort
+    </select>
+</mapper>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.jemmy.shop.goods.GoodsMapper">
+    <resultMap id="goodsListMap" type="com.jemmy.shop.goods.Goods">
+        <id property="uuid" column="uuid"/>
+        <result property="title" column="title"/>
+        <result property="points" column="points"/>
+        <result property="price" column="price"/>
+        <result property="unit" column="unit"/>
+        <result property="sales" column="sales"/>
+        <result property="favorable" column="favorable_avg"/>
+        <association property="cover" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+            <id property="uuid" column="cover_uuid" />
+            <result property="src" column="src" />
+            <result property="oss" column="oss" />
+            <result property="width" column="width" />
+            <result property="height" column="height" />
+        </association>
+    </resultMap>
+
+    <select id="findPortionToPoints" resultMap="goodsListMap">
+        select
+        g.uuid, g.title, g.points, r.uuid as cover_uuid, r.src, r.oss, r.width, r.height
+        from (select * from goods where backup = false and points is not null and points > 0) g
+            JOIN resource_image r on g.cover_uuid = r.uuid
+        limit 10
+    </select>
+
+    <select id="findAllToPage" resultMap="goodsListMap">
+        select
+            g.*,
+            avg(c.score) as favorable_avg,
+            r.uuid as cover_uuid, r.src, r.oss, r.width, r.height
+        from (select * from goods
+        <where>
+            and state = 1
+            <if test="categoryUuid != null and categoryUuid != ''">
+                and category_uuid = #{categoryUuid}
+            </if>
+            <if test="search != null and search != ''">
+                and title like concat('%', #{search}, '%')
+            </if>
+        </where>
+        ) g
+        JOIN resource_image r on g.cover_uuid = r.uuid
+        LEFT JOIN comment c on c.identifier = g.uuid
+        group by g.uuid
+        <bind name="pageNum" value="page*pageSize"/>
+        limit #{pageNum}, #{pageSize}
+    </select>
+
+    <select id="countAllToPage" resultType="java.lang.Long">
+        select count(1) from goods
+        <where>
+            <if test="categoryUuid != null and categoryUuid != ''">
+                and category_uuid = #{categoryUuid}
+            </if>
+            <if test="search != null and search != ''">
+                and title like concat('%', #{search}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="findAllByLabelsInToPage" resultMap="goodsListMap">
+        select
+            g.*,
+            avg(c.score) as favorable_avg,
+            r.uuid as cover_uuid, r.src, r.oss, r.width, r.height
+        from (select * from goods where uuid in (select goods_uuid from goods_labels where labels_uuid in
+            <foreach collection="labelsUuidList" item="label" open="(" separator="," close=")">
+                #{label}
+            </foreach>
+        )) g
+            LEFT JOIN resource_image r on g.cover_uuid = r.uuid
+            LEFT JOIN comment c on c.identifier = g.uuid
+        group by g.uuid
+        order by g.created_date asc
+        <bind name="pageNum" value="page*pageSize"/>
+        limit #{pageNum}, #{pageSize}
+    </select>
+
+    <select id="countAllByLabelsInToPage" resultType="java.lang.Long">
+        select count(1) from goods where uuid in (select goods_uuid from goods_labels where labels_uuid in
+        <foreach collection="labelsUuidList" item="label" open="(" separator="," close=")">
+            #{label}
+        </foreach>
+        )
+    </select>
+
+</mapper>

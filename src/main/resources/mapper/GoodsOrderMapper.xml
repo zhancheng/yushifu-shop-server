@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.jemmy.shop.order.GoodsOrderMapper">
+    <resultMap id="goodsOrderMap" type="com.jemmy.shop.order.GoodsOrder">
+        <id property="uuid" column="order_uuid"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="paymentStatus" column="payment_status"/>
+        <result property="transportStatus" column="transport_status"/>
+        <result property="paymentType" column="payment_type"/>
+        <result property="point" column="point"/>
+        <result property="price" column="price"/>
+        <result property="orderType" column="order_type" typeHandler="org.apache.ibatis.type.EnumOrdinalTypeHandler" javaType="com.jemmy.shop.order.OrderType" />
+        <collection property="goodsItems" ofType="com.jemmy.shop.order.GoodsItem">
+            <id property="uuid" column="goods_items_uuid"/>
+            <result property="title" column="goods_items_title"/>
+            <result property="specification" column="goods_items_specification" javaType="java.util.List" typeHandler="com.jemmy.framework.data.mybatis.handler.ListTypeHandler" />
+            <result property="quantity" column="goods_items_quantity"/>
+            <result property="price" column="goods_items_price"/>
+            <association property="cover" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+                <id property="uuid" column="goods_items_cover_uuid" />
+                <result property="src" column="goods_items_cover_src" />
+                <result property="oss" column="goods_items_cover_oss" />
+            </association>
+        </collection>
+    </resultMap>
+
+    <resultMap id="goodsOrderDetailMap" type="com.jemmy.shop.order.GoodsOrder">
+        <id property="uuid" column="order_uuid"/>
+        <result property="orderNumber" column="order_number"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="paymentStatus" column="payment_status"/>
+        <result property="transportStatus" column="transport_status"/>
+        <result property="paymentType" column="payment_type"/>
+        <result property="point" column="point"/>
+        <result property="price" column="price"/>
+        <result property="totalPrice" column="total_price"/>
+        <result property="pathway" column="pathway"/>
+        <result property="expressNumber" column="express_number" />
+        <result property="orderType" column="order_type" typeHandler="org.apache.ibatis.type.EnumOrdinalTypeHandler" javaType="com.jemmy.shop.order.OrderType" />
+        <result property="extraPrices" column="extra_prices" javaType="java.util.List" typeHandler="com.jemmy.framework.data.mybatis.handler.ListTypeHandler" />
+        <collection property="expressCompany" ofType="com.jemmy.framework.component.order.substance.delivery.DeliveryCompany">
+            <result property="deliveryName" column="delivery_name"/>
+        </collection>
+        <collection property="address" ofType="com.jemmy.framework.component.order.substance.address.PackageAddress">
+            <id property="uuid" column="address_uuid"/>
+            <result property="name" column="address_name"/>
+            <result property="phone" column="address_phone"/>
+            <result property="province" column="address_province"/>
+            <result property="city" column="address_city"/>
+            <result property="district" column="address_district"/>
+            <result property="address" column="address_address"/>
+        </collection>
+        <collection property="messages" ofType="com.jemmy.framework.component.order.substance.message.OrderMessage">
+            <id property="uuid" column="message_uuid"/>
+            <result property="message" column="message_message"/>
+            <result property="createdDate" column="message_created_date"/>
+        </collection>
+        <collection property="goodsItems" ofType="com.jemmy.shop.order.GoodsItem">
+            <id property="uuid" column="goods_items_uuid"/>
+            <result property="title" column="goods_items_title"/>
+            <result property="specification" column="goods_items_specification" javaType="java.util.List" typeHandler="com.jemmy.framework.data.mybatis.handler.ListTypeHandler" />
+            <result property="quantity" column="goods_items_quantity"/>
+            <result property="price" column="goods_items_price"/>
+            <result property="totalPrice" column="goods_items_total_price"/>
+            <association property="goods" javaType="com.jemmy.shop.goods.Goods">
+                <id property="uuid" column="goods_items_goods_uuid" />
+                <result property="downloadInfo" column="goods_items_goods_download_info"/>
+            </association>
+            <association property="cover" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+                <id property="uuid" column="goods_items_cover_uuid" />
+                <result property="src" column="goods_items_cover_src" />
+                <result property="oss" column="goods_items_cover_oss" />
+            </association>
+        </collection>
+    </resultMap>
+
+    <resultMap id="goodsOrderAdminMap" type="com.jemmy.shop.order.GoodsOrder">
+        <id property="uuid" column="uuid"/>
+        <result property="orderNumber" column="order_number"/>
+        <result property="createdDate" column="created_date"/>
+        <result property="paymentStatus" column="payment_status"/>
+        <result property="transportStatus" column="transport_status"/>
+        <result property="price" column="price"/>
+        <result property="pathway" column="pathway"/>
+        <result property="orderType" column="order_type" typeHandler="org.apache.ibatis.type.EnumOrdinalTypeHandler" javaType="com.jemmy.shop.order.OrderType" />
+        <collection property="address" ofType="com.jemmy.framework.component.order.substance.address.PackageAddress">
+            <id property="uuid" column="address_uuid"/>
+            <result property="name" column="address_name"/>
+            <result property="phone" column="address_phone"/>
+            <result property="province" column="address_province"/>
+            <result property="city" column="address_city"/>
+            <result property="district" column="address_district"/>
+            <result property="address" column="address_address"/>
+        </collection>
+        <collection property="goodsItems" ofType="com.jemmy.shop.order.GoodsItem">
+            <id property="uuid" column="goods_items_uuid"/>
+            <result property="title" column="goods_items_title"/>
+            <result property="specification" column="goods_items_specification" javaType="java.util.List" typeHandler="com.jemmy.framework.data.mybatis.handler.ListTypeHandler" />
+            <result property="quantity" column="goods_items_quantity"/>
+            <result property="price" column="goods_items_price"/>
+            <association property="cover" javaType="com.jemmy.framework.component.resources.image.ResourceImage">
+                <id property="uuid" column="goods_items_cover_uuid" />
+                <result property="src" column="goods_items_cover_src" />
+                <result property="oss" column="goods_items_cover_oss" />
+            </association>
+        </collection>
+    </resultMap>
+
+    <select id="findByUuidAndUserUuid" resultMap="goodsOrderDetailMap">
+        select
+        go.uuid as order_uuid, go.order_number, go.created_date, go.payment_status, go.transport_status, go.price, go.total_price, go.pathway, go.order_type, go.express_number, go.extra_prices, go.point, go.payment_type,
+        dc.delivery_name as delivery_name,
+        om.uuid as message_uuid, om.message as message_message, om.created_date as message_created_date,
+        pa.uuid as address_uuid, pa.name as address_name, pa.phone as address_phone, pa.province as address_province, pa.city as address_city, pa.district as address_district, pa.address as address_address,
+        gi.uuid as goods_items_uuid, gi.specification as goods_items_specification, gi.title as goods_items_title, gi.quantity as goods_items_quantity, gi.price as goods_items_price, gi.total_price as goods_items_total_price, gi.goods_uuid as goods_items_goods_uuid,
+        CASE
+            WHEN go.payment_status = 1 THEN g.download_info
+            ELSE NULL
+        END AS goods_items_goods_download_info,
+        gr.uuid as goods_items_cover_uuid, gr.src as goods_items_cover_src, gr.oss as goods_items_cover_oss
+        from (
+        select * from goods_order where uuid = #{uuid} and user_uuid = #{userUuid}
+        ) go
+        LEFT JOIN delivery_company dc on go.express_company_uuid = dc.uuid
+        LEFT JOIN goods_order_messages gom on go.uuid = gom.goods_order_uuid
+        LEFT JOIN order_message om on gom.messages_uuid = om.uuid
+        LEFT JOIN package_address pa on go.address_uuid = pa.uuid
+        LEFT JOIN goods_order_goods_items gogi on go.uuid = gogi.goods_order_uuid
+        LEFT JOIN goods_item gi on gogi.goods_items_uuid = gi.uuid
+        LEFT JOIN goods g on gi.goods_uuid = g.uuid
+        LEFT JOIN resource_image gr on gi.cover_uuid = gr.uuid
+    </select>
+
+    <select id="findAllByUserToPage" resultMap="goodsOrderMap">
+        select
+            go.uuid as order_uuid, go.order_number, go.created_date, go.payment_status, go.transport_status, go.price, go.point, go.payment_type, go.pathway, go.order_type, go.express_number,
+            gi.uuid as goods_items_uuid, gi.title as goods_items_title, gi.specification as goods_items_specification, gi.quantity as goods_items_quantity, gi.price as goods_items_price,
+            gr.uuid as goods_items_cover_uuid, gr.src as goods_items_cover_src, gr.oss as goods_items_cover_oss
+        from (
+            select * from goods_order where user_uuid = #{userUuid}
+            <if test="type == 'unpaid'">
+                and payment_status = 0
+            </if>
+            <if test="type == 'processing'">
+                and transport_status = "WAITING_RECEIPT"
+            </if>
+            <if test="type == 'success'">
+                and transport_status = "SUCCESS"
+            </if>
+            order by created_date desc
+            <bind name="pageNum" value="page*pageSize"/>
+            limit #{pageNum}, #{pageSize}
+        ) go
+            LEFT JOIN goods_order_goods_items gogi on go.uuid = gogi.goods_order_uuid
+            LEFT JOIN goods_item gi on gogi.goods_items_uuid = gi.uuid
+            LEFT JOIN resource_image gr on gi.cover_uuid = gr.uuid
+    </select>
+
+    <select id="countAllByUser" resultType="java.lang.Long">
+        select count(1) from goods_order where user_uuid = #{userUuid}
+        <if test="type == 'unpaid'">
+            and payment_status = 0
+        </if>
+        <if test="type == 'processing'">
+            and transport_status = "WAITING_RECEIPT"
+        </if>
+        <if test="type == 'success'">
+            and transport_status = "SUCCESS"
+        </if>
+    </select>
+
+    <select id="findAllToPage" resultMap="goodsOrderAdminMap">
+        select go.*,
+               gi.uuid as goods_items_uuid, gi.specification as goods_items_specification, gi.title as goods_items_title, gi.quantity as goods_items_quantity, gi.price as goods_items_price,
+               gr.uuid as goods_items_cover_uuid, gr.src as goods_items_cover_src, gr.oss as goods_items_cover_oss,
+               pa.uuid as address_uuid, pa.name as address_name, pa.phone as address_phone, pa.province as address_province, pa.city as address_city, pa.district as address_district, pa.address as address_address
+        from goods_order go
+                 LEFT JOIN package_address pa on go.address_uuid = pa.uuid
+                 LEFT JOIN goods_order_goods_items gogi on go.uuid = gogi.goods_order_uuid
+                 LEFT JOIN goods_item gi on gogi.goods_items_uuid = gi.uuid
+                 LEFT JOIN resource_image gr on gi.cover_uuid = gr.uuid
+        order by go.created_date desc
+        <bind name="pageNum" value="page*pageSize"/>
+        limit #{pageNum}, #{pageSize}
+    </select>
+
+    <select id="findAllTodosToPage" resultMap="goodsOrderAdminMap">
+        select go.*,
+               pa.uuid as address_uuid, pa.name as address_name, pa.phone as address_phone, pa.province as address_province, pa.city as address_city, pa.district as address_district, pa.address as address_address
+        from (
+            select * from goods_order where payment_status = 1 and order_status = 'NORMAL' and
+            case
+                when transport_status = 'WAITING_ACCEPT' then true
+                when transport_status = 'WAITING_SHIPMENTS' then address_uuid is not null
+                else false
+            end
+            <if test="search != null">
+                and (order_number like concat('%', #{search}, '%')
+                    or uuid like concat('%', #{search}, '%')
+                    or user_uuid like concat('%', #{search}, '%')
+                )
+            </if>
+            order by created_date desc
+            <bind name="pageNum" value="page*pageSize"/>
+            limit #{pageNum}, #{pageSize}
+            ) go
+                 LEFT JOIN package_address pa on go.address_uuid = pa.uuid
+    </select>
+
+    <select id="countAll" resultType="java.lang.Long">
+        select count(1) from goods_order
+    </select>
+
+    <select id="countAllTodos" resultType="java.lang.Long">
+        select count(1) from goods_order go
+        where go.payment_status = 1 and go.order_status = 'NORMAL' and
+            case
+                when go.transport_status = 'WAITING_ACCEPT' then true
+                when go.transport_status = 'WAITING_SHIPMENTS' then go.address_uuid is not null
+                else false
+            end
+    </select>
+</mapper>
